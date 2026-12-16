@@ -4,7 +4,7 @@ Projeto da disciplina de Compiladores - IFS Campus Itabaiana.
 
 ## Stack
 
-- Java 21
+- Java 26
 - ANTLR 4.13.2
 - Maven
 - JUnit 5
