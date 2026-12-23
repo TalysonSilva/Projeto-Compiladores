@@ -4,9 +4,9 @@
 
 A Mini-Pascal é uma linguagem imperativa reduzida, inspirada na sintaxe Pascal.
 O programa contém um bloco principal, declarações simples, comandos de entrada
-e saída, expressões, condicionais e repetição `while`.
+e saída, expressões, condicionais e repetição `enquanto`.
 
-Tipos primitivos: `integer`, `real` e `string`.
+Tipos primitivos: `inteiro`, `real` e `texto`.
 
 Não fazem parte do escopo: funções, procedimentos, vetores, matrizes, registros,
 classes, ponteiros e alocação dinâmica.
@@ -20,27 +20,31 @@ identificadores. Os identificadores preservam o texto original para exibição.
 - `[ X ]` significa elemento opcional.
 - `|` representa alternativa.
 - Terminais são escritos entre aspas.
-- Cada programa começa com `program` e termina com `.`.
+- Cada programa começa com `programa` e termina com `.`.
 - Atribuição usa `:=`.
-- Blocos usam `begin` e `end`.
-- Declarações ficam após uma única seção `var`.
+- Blocos usam `inicio` e `fim`.
+- Declarações ficam após uma única seção `variaveis`.
+
+As palavras reservadas são escritas em português, sem acentos. Os nomes
+internos dos tokens Java permanecem em inglês. `real` mantém a mesma grafia;
+as antigas palavras inglesas passam a ser identificadores comuns.
 
 ## 3. Gramática EBNF
 
 ```ebnf
-programa              = "program", identificador, ";", bloco, "." ;
+programa              = "programa", identificador, ";", bloco, "." ;
 
-bloco                 = [ secao_declaracoes ], "begin",
-                        [ lista_comandos ], "end" ;
+bloco                 = [ secao_declaracoes ], "inicio",
+                        [ lista_comandos ], "fim" ;
 
-secao_declaracoes     = "var", declaracao_variavel,
+secao_declaracoes     = "variaveis", declaracao_variavel,
                         { declaracao_variavel } ;
 
 declaracao_variavel   = lista_identificadores, ":", tipo, ";" ;
 
 lista_identificadores = identificador, { ",", identificador } ;
 
-tipo                  = "integer" | "real" | "string" ;
+tipo                  = "inteiro" | "real" | "texto" ;
 
 lista_comandos        = comando, { ";", comando }, [ ";" ] ;
 
@@ -53,14 +57,14 @@ comando               = atribuicao
 
 atribuicao            = identificador, ":=", expressao ;
 
-entrada               = "read", "(", identificador, ")" ;
+entrada               = "leia", "(", identificador, ")" ;
 
-saida                 = "write", "(", expressao, ")" ;
+saida                 = "escreva", "(", expressao, ")" ;
 
-condicional           = "if", expressao_logica, "then", comando,
-                        [ "else", comando ] ;
+condicional           = "se", expressao_logica, "entao", comando,
+                        [ "senao", comando ] ;
 
-repeticao             = "while", expressao_logica, "do", comando ;
+repeticao             = "enquanto", expressao_logica, "faca", comando ;
 
 expressao             = expressao_aditiva ;
 
@@ -78,11 +82,11 @@ fator                 = numero
 
 expressao_logica      = expressao_or ;
 
-expressao_or          = expressao_and, { "or", expressao_and } ;
+expressao_or          = expressao_and, { "ou", expressao_and } ;
 
-expressao_and         = expressao_not, { "and", expressao_not } ;
+expressao_and         = expressao_not, { "e", expressao_not } ;
 
-expressao_not         = [ "not" ], expressao_relacional ;
+expressao_not         = [ "nao" ], expressao_relacional ;
 
 expressao_relacional  = expressao,
                         [ operador_relacional, expressao ] ;
@@ -101,7 +105,7 @@ digito                = "0".."9" ;
 ```
 
 Observação: `caractere_de_cadeia` representa qualquer caractere permitido dentro
-de uma string, exceto quebra de linha e aspa simples isolada. Duas aspas simples
+de uma cadeia de texto, exceto quebra de linha e aspa simples isolada. Duas aspas simples
 consecutivas (`''`) representam uma aspa dentro do texto.
 
 ## 4. Precedência e associatividade
@@ -111,12 +115,12 @@ Da maior para a menor precedência:
 | Nível | Operadores | Associatividade |
 |---|---|---|
 | 1 | Parênteses | — |
-| 2 | `not`, unários `+` e `-` | Direita |
+| 2 | `nao`, unários `+` e `-` | Direita |
 | 3 | `*`, `/` | Esquerda |
 | 4 | `+`, `-` | Esquerda |
 | 5 | `=`, `<>`, `>`, `<`, `>=`, `<=` | Não associativos |
-| 6 | `and` | Esquerda |
-| 7 | `or` | Esquerda |
+| 6 | `e` | Esquerda |
+| 7 | `ou` | Esquerda |
 
 A gramática permite no máximo uma operação relacional em cada
 `expressao_relacional`. Assim, expressões como `a < b < c` não são aceitas.
@@ -126,49 +130,49 @@ A gramática permite no máximo uma operação relacional em cada
 ### Declaração, atribuição e saída
 
 ```pascal
-program Exemplo;
-var
-    idade: integer;
+programa Exemplo;
+variaveis
+    idade: inteiro;
     altura: real;
-    nome: string;
-begin
+    nome: texto;
+inicio
     idade := 25;
     altura := 1.75;
     nome := 'Ana';
-    write(idade);
-    write(nome);
-end.
+    escreva(idade);
+    escreva(nome);
+fim.
 ```
 
 ### Condicional e repetição
 
 ```pascal
-program Controle;
-var
-    contador: integer;
-begin
+programa Controle;
+variaveis
+    contador: inteiro;
+inicio
     contador := 0;
-    while contador < 5 do
-    begin
-        if contador = 3 then
-            write('Tres')
-        else
-            write(contador);
+    enquanto contador < 5 faca
+    inicio
+        se contador = 3 entao
+            escreva('Tres')
+        senao
+            escreva(contador);
         contador := contador + 1;
-    end;
-end.
+    fim;
+fim.
 ```
 
 ### Entrada
 
 ```pascal
-program Entrada;
-var
-    numero: integer;
-begin
-    read(numero);
-    write(numero * 2);
-end.
+programa Entrada;
+variaveis
+    numero: inteiro;
+inicio
+    leia(numero);
+    escreva(numero * 2);
+fim.
 ```
 
 ## 6. Exemplos inválidos
@@ -177,20 +181,20 @@ end.
 |---|---|
 | `x = 10;` | A atribuição exige `:=`. |
 | `x := ;` | Expressão ausente. |
-| `if x > 0 write(x);` | Falta `then`. |
-| `while x < 10 write(x);` | Falta `do`. |
-| `var x integer;` | Falta `:` entre identificador e tipo. |
-| `begin x := 1;` | Bloco não foi encerrado com `end`. |
+| `se x > 0 escreva(x);` | Falta `entao`. |
+| `enquanto x < 10 escreva(x);` | Falta `faca`. |
+| `variaveis x inteiro;` | Falta `:` entre identificador e tipo. |
+| `inicio x := 1;` | Bloco não foi encerrado com `fim`. |
 | `a < b < c` | Mais de um operador relacional na mesma expressão. |
 
 ## 7. Decisões e limites da versão
 
 - A declaração de variáveis aceita vários identificadores do mesmo tipo:
-  `a, b, c: integer;`.
-- Uma seção `var` pode conter uma ou mais declarações.
+  `a, b, c: inteiro;`.
+- Uma seção `variaveis` pode conter uma ou mais declarações.
 - O bloco principal pode não ter declarações e pode estar vazio.
-- `read` recebe exatamente um identificador.
-- `write` recebe exatamente uma expressão.
-- Não há ponto e vírgula obrigatório imediatamente antes de `else`.
+- `leia` recebe exatamente um identificador.
+- `escreva` recebe exatamente uma expressão.
+- Não há ponto e vírgula obrigatório imediatamente antes de `senao`.
 - A compatibilidade de tipos será verificada na análise semântica, não na análise léxica.
 - Divisão por zero e outras condições dependentes dos valores serão tratadas em etapa posterior, se necessário.

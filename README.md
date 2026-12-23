@@ -4,7 +4,7 @@ Projeto da disciplina de Compiladores - IFS Campus Itabaiana.
 
 ## Stack
 
-- Java 26
+- Java 21
 - ANTLR 4.13.2
 - Maven
 - JUnit 5
@@ -79,6 +79,21 @@ mini-pascal/
 │       └── MiniPascalLexerTest.java
 └── pom.xml
 ```
+
+## Palavras reservadas em português
+
+A linguagem fonte utiliza as palavras abaixo, sem acentos e sem diferenciar
+maiúsculas de minúsculas:
+
+```text
+programa variaveis inteiro real texto inicio fim
+se entao senao enquanto faca leia escreva e ou nao
+```
+
+As palavras inglesas anteriores deixam de ser reservadas (exceto `real`, que
+permanece igual em português). Nomes internos de tokens, como `PROGRAM` e `IF`,
+são mantidos para uso no código Java. A atribuição continua usando `:=` e o
+programa termina com `fim.`. Consulte a gramática e o exemplo atualizados.
 
 ## Observações
 

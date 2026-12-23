@@ -1,20 +1,20 @@
-program Exemplo;
-var
-    idade: integer;
+programa Exemplo;
+variaveis
+    idade: inteiro;
     altura: real;
-    nome: string;
-begin
+    nome: texto;
+inicio
     idade := 24;
     altura := 1.75;
     nome := 'Talyson';
 
-    if idade >= 18 then
-        write('Maior de idade')
-    else
-        write('Menor de idade');
+    se idade >= 18 entao
+        escreva('Maior de idade')
+    senao
+        escreva('Menor de idade');
 
-    while idade > 0 do
-    begin
+    enquanto idade > 0 faca
+    inicio
         idade := idade - 1;
-    end;
-end.
+    fim;
+fim.

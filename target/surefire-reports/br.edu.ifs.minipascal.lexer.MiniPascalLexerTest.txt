@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: br.edu.ifs.minipascal.lexer.MiniPascalLexerTest
 -------------------------------------------------------------------------------
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in br.edu.ifs.minipascal.lexer.MiniPascalLexerTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.465 s -- in br.edu.ifs.minipascal.lexer.MiniPascalLexerTest

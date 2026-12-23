@@ -5,23 +5,23 @@ options {
 }
 
 // Palavras reservadas
-PROGRAM : 'program';
-VAR     : 'var';
-INTEGER : 'integer';
+PROGRAM : 'programa';
+VAR     : 'variaveis';
+INTEGER : 'inteiro';
 REAL    : 'real';
-STRING  : 'string';
-BEGIN   : 'begin';
-END     : 'end';
-IF      : 'if';
-THEN    : 'then';
-ELSE    : 'else';
-WHILE   : 'while';
-DO      : 'do';
-READ    : 'read';
-WRITE   : 'write';
-AND     : 'and';
-OR      : 'or';
-NOT     : 'not';
+STRING  : 'texto';
+BEGIN   : 'inicio';
+END     : 'fim';
+IF      : 'se';
+THEN    : 'entao';
+ELSE    : 'senao';
+WHILE   : 'enquanto';
+DO      : 'faca';
+READ    : 'leia';
+WRITE   : 'escreva';
+AND     : 'e';
+OR      : 'ou';
+NOT     : 'nao';
 
 // Operadores relacionais (os maiores precisam vir antes dos menores)
 ASSIGN      : ':=';
