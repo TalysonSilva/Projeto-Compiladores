@@ -1,102 +1,95 @@
 # Mini-Pascal — Compilador acadêmico
 
-Projeto da disciplina de Compiladores - IFS Campus Itabaiana.
+Projeto de Talyson, Italo e Diogo para a disciplina de Compiladores do
+IFS Campus Itabaiana.
 
-## Stack
+## Entregas implementadas
 
-- Java 21
-- ANTLR 4.13.2
-- Maven
-- JUnit 5
-- IntelliJ IDEA
+- Gramática EBNF em português, com exemplos válidos e inválidos.
+- Scanner ANTLR: tokens, comentários, espaços e diagnósticos léxicos.
+- Entrega de 23/12/2026: parser descendente recursivo, AST imutável,
+  posições de origem e diagnósticos sintáticos em português.
 
-## Escopo concluído nesta versão
+Análise semântica (06/01/2027) e código intermediário (13/01/2027) são as
+próximas etapas. O parser aceita construções sintaticamente corretas mesmo
+quando envolvem variáveis não declaradas ou tipos incompatíveis.
 
-- Fase 1: gramática EBNF documentada em `docs/gramatica-ebnf.md`.
-- Fase 2: Scanner ANTLR em `MiniPascalLexer.g4`, com testes unitários.
-- Parser, AST, análise semântica e código intermediário serão desenvolvidos nas próximas fases.
+## Requisitos e testes
 
-## Requisitos
+JDK 21 ou superior, Maven 3.9+ e acesso à internet na primeira execução para
+baixar ANTLR 4.13.2, JUnit 5 e plugins. O projeto compila para Java 21.
 
-Instale um JDK 21 e Maven 3.9+ (ou use o Maven Wrapper, caso seja adicionado ao repositório).
-
-Verifique:
-
-```bash
+```sh
 java -version
 mvn -version
-```
-
-## Executar os testes
-
-Na raiz do projeto:
-
-```bash
 mvn clean test
 ```
 
-O plugin ANTLR gera as classes Java durante a fase `generate-sources`.
+A suíte contém 50 casos: 10 léxicos e 40 sintáticos, incluindo precedência,
+associatividade, estrutura da AST, entrada/saída, laços, condicionais, blocos,
+erros e posições. O Maven regenera o scanner a partir de `MiniPascalLexer.g4`.
 
-## Executar o Scanner
+## Executar
 
-Compile:
+Na raiz do projeto, valide o programa e imprima a AST:
 
-```bash
-mvn clean package
+```sh
+mvn compile exec:java -Dexec.args="examples/exemplo.pas"
 ```
 
-Execute a classe `br.edu.ifs.minipascal.Main` passando o caminho do arquivo `.pas`.
-No IntelliJ, configure o argumento do programa como:
+O modo explícito `--ast` produz o mesmo resultado. Para listar somente tokens:
 
-```text
-examples/exemplo.pas
+```sh
+mvn compile exec:java -Dexec.args="--tokens examples/exemplo.pas"
 ```
 
-Ou adicione temporariamente o plugin `exec-maven-plugin` ao `pom.xml` e execute:
+No PowerShell, com o Maven instalado no caminho usado durante a validação:
 
-```bash
-mvn exec:java -Dexec.mainClass=br.edu.ifs.minipascal.Main -Dexec.args="examples/exemplo.pas"
+```powershell
+cd E:\Projeto-Compiladores
+& "F:\Downloads\maven-pronto\apache-maven-3.10.3\bin\mvn.cmd" clean test
+& "F:\Downloads\maven-pronto\apache-maven-3.10.3\bin\mvn.cmd" compile exec:java "-Dexec.args=examples/exemplo.pas"
+& "F:\Downloads\maven-pronto\apache-maven-3.10.3\bin\mvn.cmd" compile exec:java "-Dexec.args=--tokens examples/exemplo.pas"
 ```
+
+No IntelliJ, importe `pom.xml`, selecione JDK 21 e execute
+`br.edu.ifs.minipascal.Main` com o argumento `examples/exemplo.pas`.
+
+O parser para no primeiro erro e não devolve AST parcial. Os diagnósticos
+informam linha e coluna baseadas em 1, o elemento esperado e o encontrado.
+A posição de um item ausente corresponde ao próximo token ou ao fim do arquivo.
+Códigos de saída da aplicação: 0 para sucesso, 1 para uso/arquivo inválido,
+2 para erro léxico e 3 para erro sintático. O Maven pode apresentar seu próprio
+código de falha ao envolver a aplicação.
+
+## Exemplos para demonstração
+
+- `examples/exemplo.pas`: declarações, atribuições, condicional e laço.
+- `examples/entrada-logica.pas`: entrada, texto e operadores lógicos.
+- `examples/invalidos/sem-ponto-e-virgula.pas`: falta de separador.
+- `examples/invalidos/sem-entao.pas`: falta de palavra reservada.
+- `examples/invalidos/erro-lexico.pas`: caractere inválido.
+
+`leia` e `escreva` são analisados e representados na AST; esta entrega não
+executa os comandos do programa fonte. A referência completa da linguagem
+está em [docs/gramatica-ebnf.md](docs/gramatica-ebnf.md).
+O roteiro da entrega está em [docs/entrega-3.md](docs/entrega-3.md).
 
 ## Organização
 
-```text
-mini-pascal/
-├── docs/
-│   └── gramatica-ebnf.md
-├── examples/
-│   └── exemplo.pas
-├── src/
-│   ├── main/
-│   │   ├── antlr4/br/edu/ifs/minipascal/lexer/
-│   │   │   └── MiniPascalLexer.g4
-│   │   └── java/br/edu/ifs/minipascal/
-│   │       ├── Main.java
-│   │       └── lexer/
-│   │           ├── LexerError.java
-│   │           └── LexerErrorListener.java
-│   └── test/java/br/edu/ifs/minipascal/lexer/
-│       └── MiniPascalLexerTest.java
-└── pom.xml
-```
+- `src/main/antlr4/.../lexer/MiniPascalLexer.g4`: regras do scanner.
+- `src/main/java/.../lexer/`: diagnósticos léxicos.
+- `src/main/java/.../parser/`: parser e exceção de compilação.
+- `src/main/java/.../ast/`: nós e impressão da AST.
+- `src/main/java/.../Main.java`: interface de terminal.
+- `src/test/java/`: testes JUnit.
 
-## Palavras reservadas em português
+As palavras reservadas são `programa variaveis inteiro real texto inicio fim
+se entao senao enquanto faca leia escreva e ou nao`, sem acentos e sem distinção
+entre maiúsculas e minúsculas. Tokens internos como `PROGRAM` mantêm os nomes
+em inglês. Atribuição usa `:=` e o programa termina com `fim.`.
 
-A linguagem fonte utiliza as palavras abaixo, sem acentos e sem diferenciar
-maiúsculas de minúsculas:
-
-```text
-programa variaveis inteiro real texto inicio fim
-se entao senao enquanto faca leia escreva e ou nao
-```
-
-As palavras inglesas anteriores deixam de ser reservadas (exceto `real`, que
-permanece igual em português). Nomes internos de tokens, como `PROGRAM` e `IF`,
-são mantidos para uso no código Java. A atribuição continua usando `:=` e o
-programa termina com `fim.`. Consulte a gramática e o exemplo atualizados.
-
-## Observações
-
-O Scanner reconhece palavras reservadas sem diferenciar maiúsculas de minúsculas.
-Espaços em branco, comentários `{ ... }`, `(* ... *)` e `// ...` são descartados.
-Erros de caracteres não reconhecidos são capturados com linha e coluna.
+A pasta `target/` contém arquivos gerados pelo Maven e não deve ser editada
+manualmente. O repositório original a versiona; ao preparar commits, selecione
+os fontes, exemplos, documentação e `pom.xml`, evitando incluir relatórios e
+arquivos compilados específicos da máquina.

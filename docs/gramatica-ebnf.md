@@ -115,12 +115,13 @@ Da maior para a menor precedência:
 | Nível | Operadores | Associatividade |
 |---|---|---|
 | 1 | Parênteses | — |
-| 2 | `nao`, unários `+` e `-` | Direita |
+| 2 | Unários `+` e `-` | Direita |
 | 3 | `*`, `/` | Esquerda |
 | 4 | `+`, `-` | Esquerda |
 | 5 | `=`, `<>`, `>`, `<`, `>=`, `<=` | Não associativos |
-| 6 | `e` | Esquerda |
-| 7 | `ou` | Esquerda |
+| 6 | `nao` (uma ocorrência por comparação) | — |
+| 7 | `e` | Esquerda |
+| 8 | `ou` | Esquerda |
 
 A gramática permite no máximo uma operação relacional em cada
 `expressao_relacional`. Assim, expressões como `a < b < c` não são aceitas.
@@ -198,3 +199,20 @@ fim.
 - Não há ponto e vírgula obrigatório imediatamente antes de `senao`.
 - A compatibilidade de tipos será verificada na análise semântica, não na análise léxica.
 - Divisão por zero e outras condições dependentes dos valores serão tratadas em etapa posterior, se necessário.
+
+## 8. Regras confirmadas na entrega sintática
+
+- A produção `expressao_not` aplica `nao` à comparação inteira:
+  `nao a = b` gera `nao (a = b)` na AST. A tabela de precedência foi
+  alinhada à EBNF, sem alterar essa produção.
+- Conforme a EBNF, parênteses agrupam expressões aritméticas, como
+  `(a + b) * c`. Agrupamento lógico `(a < b)` e `nao nao a` não fazem parte
+  desta versão. Combinações como `nao a = b e c < d ou x <> y` são aceitas.
+- O `senao` pertence ao `se` anterior mais próximo ainda sem alternativa.
+  Para associar a alternativa a um `se` externo, delimite o ramo interno
+  com `inicio` e `fim`.
+- Não se coloca `;` entre o ramo `entao` e seu `senao`. O separador fica
+  depois da condicional completa quando há outro comando no mesmo bloco.
+- Declarações em blocos internos são aceitas conforme a produção `bloco`.
+  As regras de escopo e comparação de identificadores serão implementadas
+  na etapa semântica; a AST preserva a grafia original.

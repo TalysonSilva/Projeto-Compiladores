@@ -1,4 +1,4 @@
-br/edu/ifs/minipascal/lexer/MiniPascalLexer.class
-br/edu/ifs/minipascal/lexer/LexerErrorListener.class
-br/edu/ifs/minipascal/lexer/LexerError.class
-br/edu/ifs/minipascal/Main.class
+br\edu\ifs\minipascal\lexer\LexerError.class
+br\edu\ifs\minipascal\lexer\LexerErrorListener.class
+br\edu\ifs\minipascal\lexer\MiniPascalLexer.class
+br\edu\ifs\minipascal\Main.class
